@@ -47,7 +47,7 @@
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
         -webkit-font-smoothing: antialiased;
       }
-      main { max-width: 880px; margin: 0 auto; padding: 28px 16px 40px; }
+      main { max-width: 880px; margin: 0 auto; padding: 28px 16px 110px; }
 
       header { text-align: center; margin-bottom: 22px; }
       .avatar {
@@ -100,6 +100,12 @@
         border-radius: 999px; padding: 3px 9px;
       }
 
+
+      .whats-bloco { margin:0 auto 22px; max-width:560px; background:#0da24a; color:#fff; border-radius:18px; padding:18px; text-align:center; box-shadow:var(--shadow); }
+      .whats-bloco p { margin:0 0 12px; font-weight:700; line-height:1.45; }
+      .whats-btn { display:inline-block; background:#fff; color:#067a36; font-weight:900; text-decoration:none; border-radius:999px; padding:12px 22px; }
+      .whats-fixo { position:fixed; left:16px; right:16px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:10; background:#0da24a; color:#fff; font-weight:900; text-align:center; text-decoration:none; border-radius:999px; padding:15px 18px; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+      @media (min-width:720px){ .whats-fixo{ left:auto; right:24px; } }
       footer {
         margin-top: 28px; text-align: center;
         color: var(--muted); font-size: 0.88rem; line-height: 1.55;
@@ -116,6 +122,12 @@
         <p class="tagline">Os achadinhos dos vídeos, todos num lugar só. Toque num produto pra ver o anúncio.</p>
         <p class="aviso"><strong>#publi</strong> — os links abaixo são de afiliado do Mercado Livre: se você comprar por eles, ganho uma comissão, sem custo extra pra você. Preços à vista conferidos em <strong>21/12/2026</strong>; o valor final é o do anúncio.</p>
       </header>
+
+      <section class="whats-bloco" aria-label="Receber achadinhos no WhatsApp">
+        <p>Quer receber os achadinhos no WhatsApp? Toque e mande 'QUERO' — só oferta boa, sem spam. Você pode sair quando quiser.</p>
+        <a class="whats-btn" href="https://wa.me/5518996013751?text=QUERO%20receber%20os%20achadinhos%20do%20Derik%20Testa" target="_blank" rel="noopener">Receber no WhatsApp</a>
+      </section>
+
 
       <section class="grid" aria-label="Produtos">
         <a class="card" href="https://meli.la/2V8VjdL" target="_blank" rel="noopener sponsored" data-produto="microfone">
@@ -263,6 +275,8 @@
         Links de afiliado do Mercado Livre (#publi).</p>
       </footer>
     </main>
+    <a class="whats-fixo" href="https://wa.me/5518996013751?text=QUERO%20receber%20os%20achadinhos%20do%20Derik%20Testa" target="_blank" rel="noopener">Achadinhos no WhatsApp — mandar QUERO</a>
+
 
     <script>
       /* Muse shopping: opens a product's details in the Muse app showing this page.
