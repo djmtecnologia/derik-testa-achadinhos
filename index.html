@@ -143,9 +143,10 @@
           <input id="captura-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(18) 99999-9999" required />
           <label class="captura-consent"><input id="captura-consent" type="checkbox" required /> <span>Autorizo o Derik Testa a guardar meu nome e WhatsApp e me enviar novos produtos e ofertas. Posso pedir para sair a qualquer momento.</span></label>
           <p class="captura-erro" id="captura-erro" role="alert" aria-live="polite"></p>
+          <p class="captura-ok" id="captura-ok" role="status" aria-live="polite"></p>
           <button type="submit">Quero receber os achadinhos</button>
         </form>
-        <p class="captura-privacidade">Só novos produtos e ofertas boas, sem spam. Você pode sair quando quiser. Ao tocar no botão, abre seu WhatsApp com a mensagem pronta — é só enviar.</p>
+        <p class="captura-privacidade">Só novos produtos e ofertas boas, sem spam. Você pode sair quando quiser. Seus dados ficam guardados só para enviar os achadinhos.</p>
         <p class="captura-ou">Prefere direto?</p>
         <a class="whats-btn" href="https://wa.me/5518996013751?text=QUERO%20receber%20os%20achadinhos%20do%20Derik%20Testa" target="_blank" rel="noopener">Mandar QUERO no WhatsApp</a>
 
@@ -535,8 +536,19 @@
           if (!consent.checked) { erro.textContent = 'Marque a autorização para receber os achadinhos.'; consent.focus(); return; }
           if (n.length < 2) { erro.textContent = 'Informe seu nome pra eu te chamar direito 🙂'; nome.focus(); return; }
           if (!valido) { erro.textContent = 'Confira o WhatsApp: DDD + número, ex.: (18) 99999-9999.'; whats.focus(); return; }
-          var msg = 'QUERO receber os achadinhos do Derik Testa. Nome: ' + n + '. Meu WhatsApp: ' + mascara(d);
-          window.open('https://wa.me/5518996013751?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+          var ok = document.getElementById('captura-ok');
+          var btn = form.querySelector('button[type=submit]');
+          btn.disabled = true; btn.textContent = 'Enviando...'; erro.textContent=''; ok.textContent='';
+          fetch('https://script.google.com/macros/s/AKfycbzRWPwQu6O5ocqmbOpR88xm8DNxyy5kgZFmz_c5s1y0Hj2_DP1wwj9Hkiolhkv-Eg1Z/exec', {
+            method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+            body: JSON.stringify({nome: n, whatsapp: d, consentimento: true, origem: 'achadinhos'})
+          }).then(function(r){ return r.text(); }).then(function(){
+            ok.textContent = 'Pronto, ' + n.split(' ')[0] + '! ✅ Você entrou na lista dos achadinhos. Fique de olho no seu WhatsApp.';
+            form.reset(); btn.textContent = 'Quero receber os achadinhos'; btn.disabled = false;
+          }).catch(function(){
+            erro.textContent = 'Não consegui salvar agora. Toque em "Mandar QUERO no WhatsApp" aqui embaixo que eu te coloco na lista.';
+            btn.textContent = 'Quero receber os achadinhos'; btn.disabled = false;
+          });
         });
       })();
     </script>
