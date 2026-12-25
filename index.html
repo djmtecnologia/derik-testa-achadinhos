@@ -110,6 +110,8 @@
       .captura-form input { width:100%; border:0; border-radius:12px; padding:13px 14px; font:inherit; font-weight:700; color:#12333a; background:#fff; }
       .captura-form input:focus-visible { outline:3px solid #07333c; outline-offset:2px; }
       .captura-form button { border:0; cursor:pointer; background:#fff; color:#067a36; font:inherit; font-weight:900; border-radius:999px; padding:13px 22px; }
+      .captura-consent { display:flex; gap:9px; align-items:flex-start; font-weight:600; font-size:.88rem; line-height:1.4; }
+      .captura-consent input { width:auto; margin-top:3px; }
       .captura-erro { min-height:1.2em; margin:0 !important; font-size:.9rem; }
       .captura-privacidade { margin:10px 0 0 !important; font-size:.85rem; font-weight:600 !important; opacity:.92; }
       .captura-ou { margin:12px 0 8px !important; font-size:.88rem; }
@@ -139,6 +141,7 @@
           <input id="captura-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Maria" required />
           <label for="captura-whats">Seu WhatsApp (com DDD)</label>
           <input id="captura-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(18) 99999-9999" required />
+          <label class="captura-consent"><input id="captura-consent" type="checkbox" required /> <span>Autorizo o Derik Testa a guardar meu nome e WhatsApp e me enviar novos produtos e ofertas. Posso pedir para sair a qualquer momento.</span></label>
           <p class="captura-erro" id="captura-erro" role="alert" aria-live="polite"></p>
           <button type="submit">Quero receber os achadinhos</button>
         </form>
@@ -512,6 +515,7 @@
         var nome = document.getElementById('captura-nome');
         var whats = document.getElementById('captura-whats');
         var erro = document.getElementById('captura-erro');
+        var consent = document.getElementById('captura-consent');
         function digitos(v) { return v.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); }
         function mascara(v) {
           var d = digitos(v).slice(0, 11);
@@ -528,6 +532,7 @@
           var d = digitos(whats.value);
           var ddd = parseInt(d.slice(0,2), 10);
           var valido = (d.length === 10 || d.length === 11) && ddd >= 11 && ddd <= 99 && (d.length === 10 || d.charAt(2) === '9');
+          if (!consent.checked) { erro.textContent = 'Marque a autorização para receber os achadinhos.'; consent.focus(); return; }
           if (n.length < 2) { erro.textContent = 'Informe seu nome pra eu te chamar direito 🙂'; nome.focus(); return; }
           if (!valido) { erro.textContent = 'Confira o WhatsApp: DDD + número, ex.: (18) 99999-9999.'; whats.focus(); return; }
           var msg = 'QUERO receber os achadinhos do Derik Testa. Nome: ' + n + '. Meu WhatsApp: ' + mascara(d);
